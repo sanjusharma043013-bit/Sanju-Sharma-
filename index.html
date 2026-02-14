@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person 💗</title>
+    <style>
+        :root {
+            --pink: #ffafcc;
+            --dark-pink: #fb6f92;
+            --rose-border: url('https://www.transparenttextures.com/patterns/rosestxt.png');
+        }
+
+        body {
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            border: 15px solid var(--dark-pink);
+            border-image: var(--rose-border) 30 round;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { color: var(--dark-pink); }
+        p { color: #555; line-height: 1.6; }
+
+        .btn {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover { transform: scale(1.1); }
+
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--pink);
+            margin-bottom: 10px;
+        }
+
+        #ourPhoto {
+            width: 100%;
+            border-radius: 15px;
+            display: none;
+            margin-top: 15px;
+            animation: fadeIn 3s;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #finalScript {
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #fffafa;
+            border-left: 4px solid var(--dark-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="song.mp3" loop></audio>
+
+    <div id="step1" class="container">
+        <h1>Enter Password 🔑</h1>
+        <input type="password" id="passInput" placeholder="Enter password...">
+        <br>
+        <button class="btn" onclick="checkPassword()">Enter</button>
+    </div>
+
+    <div id="step2" class="container hidden">
+        <h2 id="questionText">Do you believe in love? ❤️</h2>
+        <div id="options">
+            <button class="btn" onclick="nextQuestion(1)">Yes</button>
+        </div>
+    </div>
+
+    <div id="step3" class="container hidden">
+        <img src="photo1.jpg" id="ourPhoto" alt="Our Memory">
+        <div id="scriptContent" class="hidden">
+            <h3>To my Parthiv...</h3>
+            <div id="finalScript">
+                Tum na bohot ache ho thode pagal ho meko pareshaan kr dete ho pr...... I lov uhhh a lot 💗<br><br>
+                Me to chahti hu ham hamesha saath rahe ekdm khush or bby tum meko btaya karo tumhe agr meri koi btt buri lge ya me jyda pareshaan kru tumhe ya koi or kare..... ye valentine waali chije to meko Boht cringe lgti thi pr tumhare liye karne ka man ho gya meko saari cringe, cute aesthetic, romantic, filmy chije sab karni h...<br><br>
+                meko to hmesa hi tum ydd rehte ho jbse tum meri life me aaye ho me khush ho Boht... koi bhi topic sochu or fr tumpe hi end hoti h btt fr meko tumse btt krni hoti h... har chij tumhe btani hoti hai pure din me bi yai sochti hu ye parthiv ko btaungi rtt me ky Kiya mene abhi....<br><br>
+                Tum puchte ho na tumhari konsi btt achi lgi yahi ki tum ekdm real ho... sikayate to bohot saari hai pr ab rehna tumhare saath hi hai tumhe hi sambhaalna pdega promise Kiya hai tumne bhulna mat... tum ho to genuine insaan bss lagta hai meko esa ki tum kbhi mera trust ni todoge kbhi cheat ni kroge...<br><br>
+                Tumna bs hamesa ekdm khush Raha karo or agr kbhi tumhara mood off bhi ho to me hu na tumhare paas hamesa... meko hmesa dar lgta rehta hai pr tumhi pehle ladke ho jise mene importance di h itti... aage ka meko pta ni abhi to me ni reh sakti tumhare bina or itna Mt socha Karo tum bhi bhagwaan ji sab thik kr hi dete hai...<br><br>
+                Again Lov uhh so much bby.... hamesa ese hi rehna tum 💗
+            </div>
+            <p><strong>What do you want to say to me now?</strong></p>
+            <input type="text" style="width: 80%;" placeholder="Type here...">
+            <br>
+            <button class="btn" onclick="finalPromise()">Will you promise to stay forever?</button>
+        </div>
+    </div>
+
+    <script>
+        let stage = 0;
+        const music = document.getElementById('bgMusic');
+
+        function checkPassword() {
+            // Set your password here!
+            const pass = document.getElementById('passInput').value;
+            if(pass !== "") { 
+                music.play();
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                alert("Please enter password!");
+            }
+        }
+
+        function nextQuestion(q) {
+            const qText = document.getElementById('questionText');
+            const opts = document.getElementById('options');
+
+            if(q === 1) {
+                qText.innerText = "Do you love me? 🥺";
+                opts.innerHTML = `<button class="btn" onclick="nextQuestion(2)">Yes</button>`;
+            } else if (q === 2) {
+                qText.innerText = "Am I the only one in your life? 🌸";
+                opts.innerHTML = `<button class="btn" onclick="nextQuestion(3)">Yes</button>
+                                  <button class="btn" onclick="nextQuestion(3)">Ofcourse Yes!</button>`;
+            } else if (q === 3) {
+                document.getElementById('step2').classList.add('hidden');
+                document.getElementById('step3').classList.remove('hidden');
+                document.getElementById('ourPhoto').style.display = 'block';
+                
+                setTimeout(() => {
+                    alert("One more thing... Will you be mine forever?");
+                    document.getElementById('scriptContent').classList.remove('hidden');
+                }, 3500);
+            }
+        }
+
+        function finalPromise() {
+            alert("I love you more! ❤️ Promise locked forever.");
+        }
+    </script>
+</body>
+</html>
